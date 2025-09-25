@@ -1,0 +1,195 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="">
+  <meta name="author" content="">
+  <link href='https://scopeindia.org/images/favicon.ico' rel="icon">
+  <title>Dashboard</title>
+  <link href="{% static 'Dashboard_CSS/vendor/fontawesome-free/css/all.min.css' %}" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+    rel="stylesheet">
+  <link href="{% static 'Dashboard_CSS/css/sb-admin-2.min.css' %}" rel="stylesheet">
+
+  <style>
+    /* Custom CSS for Two Column Layout */
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      text-align: center;
+    }
+
+    .course-container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+      padding: 20px;
+      justify-items: center;
+    }
+
+    .course-card {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      transition: transform 0.3s ease-in-out;
+      width: 100%;
+    }
+
+    .course-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .course-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .course-description {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    .course-fees {
+      font-size: 16px;
+      font-weight: 600;
+      color: #17a2b8;
+      margin-bottom: 15px;
+    }
+
+    .signup-btn {
+      background-color: #17a2b8;
+      color: white;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      width: 100%;
+      transition: background 0.3s;
+    }
+
+    .signup-btn:hover {
+      background-color: #138496;
+    }
+  </style>
+</head>
+
+
+<body id="page-top">
+
+  <div id="wrapper">
+
+      <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+
+        <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{% url 'dashboard' %}">
+          <div class="sidebar-brand-icon">
+              <img src="{{user.files.url}}" height="50px" width="50px" style="border-radius: 25px;"/>
+          </div>
+      </a>
+
+          <hr class="sidebar-divider my-0">
+
+          <hr class="sidebar-divider">
+
+          <div class="sidebar-heading">
+              Interface
+          </div>
+
+          <li class="nav-item">
+              <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities"
+                  aria-expanded="true" aria-controls="collapseUtilities">
+                  <i class="fas fa-fw fa-cog"></i>
+
+                  <span>Search For Courses</span>
+              </a>
+              <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities"
+                  data-parent="#accordionSidebar">
+                  <div class="bg-white py-2 collapse-inner rounded">
+                      <h6 class="collapse-header">Search For Courses</h6>
+                      <a class="collapse-item" href="{% url 'colors' %}">Courses</a>
+                      <a class="collapse-item" href="{% url 'borders' %}">Signup</a>
+                      <a class="collapse-item" href="{% url 'animations' %}">Picked Courses</a>
+                  </div>
+              </div>
+          </li>
+
+          <li class="nav-item">
+              <a class="nav-link collapsed" href="{% url 'register' %}" data-target="#collapseTwo"
+                  aria-expanded="true" aria-controls="collapseTwo">
+                  <i class="fas fa-fw fa-cog"></i>
+                  <span>Profile</span>
+              </a>
+             
+          </li>
+
+          
+          <li class="nav-item">
+              <a class="nav-link collapsed" href="{% url 'passwords' %}"  data-target="#collapsePages"
+                  aria-expanded="true" aria-controls="collapsePages">
+                  <i class="fas fa-fw fa-folder"></i>
+                  <span>Change Password</span>
+              </a>
+             
+          </li>
+
+          <li class="nav-item">
+              <a class="nav-link" href="{% url 'team' %}">
+                  <i class="fas fa-fw fa-chart-area"></i>
+                  <span>Logout</span></a>
+          </li>
+
+
+          <hr class="sidebar-divider d-none d-md-block">
+
+          <div class="text-center d-none d-md-inline">
+              <button class="rounded-circle border-0" id="sidebarToggle"></button>
+          </div>
+
+      </ul>
+
+    <div id="content" style="width: 100%;">
+             
+      <div style="background-color: #5f3f5c;">
+        <h2 style="margin-left: 35%; padding-top:3%; color: white;">Available Internship Courses</h2><br>
+        <form method="POST" action="{% url 'animations' %}">
+          {% csrf_token %}
+          <div class="course-container">
+            {% for internship in internships %}
+            <div class="course-card">
+              <h4 class="course-title">
+                <input type="checkbox" name="selected_internships" value="{{ internship.id }}">
+                {{ internship.title }}
+              </h4>
+              <p class="course-description">{{ internship.description }}</p>
+              <h6 class="course-fees">Fees: {{ internship.fee }}</h6>
+            </div>
+            {% endfor %}
+          </div>
+        <button type="submit" class="signup-btn">Signup</button>
+
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="{% static 'Dashboard_CSS/vendor/jquery/jquery.min.js' %}"></script>
+  <script src="{% static 'Dashboard_CSS/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'Dashboard_CSS/vendor/jquery-easing/jquery.easing.min.js' %}"></script>
+  <script src="{% static 'Dashboard_CSS/js/sb-admin-2.min.js' %}"></script>
+  <script>
+    import { Ripple, initMDB } from "mdb-ui-kit";
+    initMDB({ Ripple });
+  </script>
+</body>
+
+</html>

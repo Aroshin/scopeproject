@@ -1,0 +1,167 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Dashboard</title>
+    <link href='https://scopeindia.org/images/favicon.ico' rel="icon">
+
+    
+    <link href="{% static 'Dashboard_CSS/vendor/fontawesome-free/css/all.min.css' %}" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
+    <link href="{% static 'Dashboard_CSS/css/sb-admin-2.min.css' %}" rel="stylesheet">
+</head>
+
+<body id="page-top">
+    <div id="wrapper">
+        
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{% url 'dashboard' %}">
+                <div class="sidebar-brand-icon">
+                    <img src="{{user.files.url}}" height="50px" width="50px" style="border-radius: 25px;"/>
+                </div>
+            </a>
+            
+            <hr class="sidebar-divider my-0">
+
+            <hr class="sidebar-divider">
+
+            <div class="sidebar-heading">
+                Interface
+            </div>
+
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities"
+                    aria-expanded="true" aria-controls="collapseUtilities">
+                    <i class="fas fa-fw fa-cog"></i>
+
+                    <span>Search For Courses</span>
+                </a>
+                <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Search For Courses</h6>
+                        <a class="collapse-item" href="{% url 'colors' %}">Courses</a>
+                        <a class="collapse-item" href="{% url 'borders' %}">Signup</a>
+                        <a class="collapse-item" href="{% url 'animations' %}">Picked Courses</a>
+                    </div>
+                </div>
+            </li>
+            
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'register' %}">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'passwords' %}">
+                    <i class="fas fa-key"></i>
+                    <span>Change Password</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'team' %}">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </li>
+        </ul>
+        
+        <div id="content-wrapper" class="d-flex flex-column">
+            <div id="content">
+                <div class="container-fluid">
+                    <form action="#" method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <section class="h-100 bg-light">
+                            <div class="container py-5">
+                                <div class="row justify-content-center">
+                                    <div class="col-md-10">
+                                        <div class="card shadow-lg">
+                                            <div class="row g-0">
+                                                <div class="col-lg-6 d-none d-lg-block">
+                                                    <img src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-registration/img4.webp" alt="Sample" class="img-fluid rounded-start" />
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="card-body p-md-5">
+                                                        <h3 class="mb-4 text-uppercase text-center">Student Registration</h3>
+                                                        
+                                                        <div class="row mb-3">
+                                                            <div class="col-md-6">
+                                                                <label>First Name</label>
+                                                                <input type="text" class="form-control" value="{{user.firstname}}" readonly/>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <label>Last Name</label>
+                                                                <input type="text" class="form-control" value="{{user.lastname}}" readonly>
+                                                            </div>
+                                                        </div>
+                                                        
+                                                        <div class="mb-3">
+                                                            <input type='text' class ='form-control' value='{{user.get_gender_display}}' readonly/>
+                                                        </div>
+                                                        
+                                                        
+                                                        
+                                                        <div class="mb-3">
+                                                            <label>DOB</label>
+                                                            <input type="text" class="form-control" value="{{user.Date_of_birth}}" readonly>
+                                                        </div>
+                                                        
+                                                        <div class="mb-3">
+                                                            <label>Email</label>
+                                                            <input type="email" class="form-control" value="{{user.Email}}" readonly>
+                                                        </div>
+                                                        
+                                                        <div class="mb-3">
+                                                            <label>Phone Number</label>
+                                                            <input type="text" class="form-control" value="{{user.phone}}" readonly>
+                                                        </div>
+                                                        
+                                                        <div class="mb-3">
+                                                            <label>Country</label>
+                                                            <input type="text" class="form-control" value="{{user.country}}" readonly>
+                                                        </div>
+                                                        
+                                                        <div class="mb-3">
+                                                            <label>State</label>
+                                                            <input type="text" class="form-control" value="{{user.state}}" readonly>
+                                                        </div>
+                                                        
+                                                        <div class="mb-3">
+                                                            <label>City</label>
+                                                            <input type="text" class="form-control" value="{{user.city}}" readonly>
+                                                        </div>
+                                                        
+                                                        <div class="mb-3">
+                                                            <label>Hobbies</label>
+                                                            <input type="text" class="form-control" value="{% for hobby in user.hobbies.all %}{{ hobby.name }}{% if not forloop.last %}, {% endif %}{% endfor %}" readonly>
+                                                        </div>
+
+                                                        <div>
+                                                            <a href="{% url 'make' %}" class="btn btn-warning btn-lg ms-2">Edit details</a>
+                                                        </div>
+                                                        
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </form>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <script src="{% static 'Dashboard_CSS/vendor/jquery/jquery.min.js' %}"></script>
+    <script src="{% static 'Dashboard_CSS/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'Dashboard_CSS/js/sb-admin-2.min.js' %}"></script>
+</body>
+</html> 

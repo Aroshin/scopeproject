@@ -1,0 +1,105 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>First Time Login</title>
+  <link href='https://scopeindia.org/images/favicon.ico' rel="icon">
+
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
+
+  <link href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'css/main.css' %}" rel="stylesheet">
+</head>
+
+<body class="team-page">
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl d-flex align-items-center justify-content-between">
+      <a href="{% url 'index' %}" class="logo d-flex align-items-center">
+        <h1 class="sitename">Scope India</h1>
+      </a>
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="{% url 'index' %}" class="active">Home</a></li>
+          <li><a href="{% url 'about' %}">About us</a></li>
+          <li><a href="{% url 'contact' %}">Contact</a></li>
+          <li><a href="{% url 'services' %}">Registration</a></li>
+          <li><a href="{% url 'team' %}">Login</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="page-title dark-background" data-aos="fade">
+      <div class="container">
+        <h1>Login</h1>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="{% url 'index' %}">Home</a></li>
+            <li class="current">Login</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <section class="text-center text-lg-start">
+    <div class="card mb-3">
+      <div class="row g-0 d-flex align-items-center">
+        <div class="col-lg-4 d-none d-lg-flex">
+          <img src="https://mdbootstrap.com/img/new/ecommerce/vertical/004.jpg" alt="Login Image"
+            class="w-100 rounded-t-5 rounded-tr-lg-0 rounded-bl-lg-5" />
+        </div>
+        <div class="col-lg-8">
+          <div class="card-body py-5 px-md-5">
+            <form action="#" method="post" id="login-form">
+              {% csrf_token %}
+              <div class="form-outline mb-4">
+                <h1>First Time Login</h1><br>
+                <input type="email" id="email" class="form-control" name="email"/>
+                <label class="form-label" for="email">Email address</label>
+                <p id="email-error" style="color: red;"></p> 
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block mb-4">Sign in</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="footer" class="footer light-background">
+    <div class="container copyright text-center">
+      <p>© Copyright <strong class="sitename">Scope India</strong> All Rights Reserved</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      document.getElementById("login-form").addEventListener("submit", function (event) {
+        let emailInput = document.getElementById("email");
+        let emailError = document.getElementById("email-error");
+
+        if (!emailInput.value.trim()) {
+          event.preventDefault(); 
+          emailError.textContent = "Email is required!";
+        } else {
+          emailError.textContent = "";
+        }
+      });
+    });
+  </script>
+
+  <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+</body>
+
+</html>

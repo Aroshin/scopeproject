@@ -1,0 +1,274 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>Dashboard</title>
+    <link href='https://scopeindia.org/images/favicon.ico' rel="icon">
+
+
+    <link href="{% static 'Dashboard_CSS/vendor/fontawesome-free/css/all.min.css' %}" rel="stylesheet" type="text/css">
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+
+    <link href="{% static 'Dashboard_CSS/css/sb-admin-2.min.css' %}" rel="stylesheet">
+
+</head>
+
+<body id="page-top">
+
+    <div id="wrapper">
+
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+          
+          <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{% url 'dashboard' %}">
+            <div class="sidebar-brand-icon">
+                <img src="{{user.files.url}}" height="50px" width="50px" style="border-radius: 25px;"/>
+            </div>
+        </a>
+
+            <hr class="sidebar-divider my-0">
+
+            <hr class="sidebar-divider">
+
+            <div class="sidebar-heading">
+                Interface
+            </div>
+
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities"
+                    aria-expanded="true" aria-controls="collapseUtilities">
+                    <i class="fas fa-fw fa-cog"></i>
+
+                    <span>Search For Courses</span>
+                </a>
+                <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Search For Courses</h6>
+                        <a class="collapse-item" href="{% url 'colors' %}">Courses</a>
+                        <a class="collapse-item" href="{% url 'borders' %}">Signup</a>
+                        <a class="collapse-item" href="{% url 'animations' %}">Picked Courses</a>
+                    </div>
+                </div>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="{% url 'register' %}" data-target="#collapseTwo"
+                    aria-expanded="true" aria-controls="collapseTwo">
+                    <i class="fas fa-fw fa-cog"></i>
+                    <span>Profile</span>
+                </a>
+               
+            </li>
+
+            
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="{% url 'passwords' %}"  data-target="#collapsePages"
+                    aria-expanded="true" aria-controls="collapsePages">
+                    <i class="fas fa-fw fa-folder"></i>
+                    <span>Change Password</span>
+                </a>
+               
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'team' %}">
+                    <i class="fas fa-fw fa-chart-area"></i>
+                    <span>Logout</span></a>
+            </li>
+
+
+            <hr class="sidebar-divider d-none d-md-block">
+
+            <div class="text-center d-none d-md-inline">
+                <button class="rounded-circle border-0" id="sidebarToggle"></button>
+            </div>
+
+        </ul>
+
+            <div id="content" style="width: 100%; background-color: #5f3f5c;">
+            <h1 style="margin-left: 38%; margin-top: 2%; color: white;">Available Courses</h1>
+                <div class="container mt-5">
+                  <div class="row">
+                    <div class="col-sm-6">
+                      <div class="card shadow-lg border-light rounded">
+                        <div class="card-body">
+                          <h5 class="card-title text-center text-primary">Java Full Stack Internship</h5>
+                          <p class="card-text text-muted text-center">4 months course + 3 months on the Job Training</p>
+                          <hr>
+                          <div class="d-flex justify-content-between align-items-center">
+                            <p class="text-success font-weight-bold">Fees: 32,000/-</p>
+                            <a href="{% url 'borders' %}" class="btn btn-primary" data-mdb-ripple-init>Enroll Now</a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-6">
+                      <div class="card shadow-lg border-light rounded">
+                        <div class="card-body">
+                          <h5 class="card-title text-center text-primary">Python Full Stack Internship</h5>
+                          <p class="card-text text-muted text-center">4 months course + 3 months on the Job Training</p>
+                          <hr>
+                          <div class="d-flex justify-content-between align-items-center">
+                            <p class="text-success font-weight-bold">Fees: 33,000/-</p>
+                            <a href="{% url 'borders' %}" class="btn btn-primary" data-mdb-ripple-init>Enroll Now</a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                
+                  <div class="row mt-4">
+                    <div class="col-sm-6">
+                      <div class="card shadow-lg border-light rounded">
+                        <div class="card-body">
+                          <h5 class="card-title text-center text-primary">PHP Full Stack Internship</h5>
+                          <p class="card-text text-muted text-center">4 months course + 3 months on the Job Training</p>
+                          <hr>
+                          <div class="d-flex justify-content-between align-items-center">
+                            <p class="text-success font-weight-bold">Fees: 35,000/-</p>
+                            <a href="{% url 'borders' %}" class="btn btn-primary" data-mdb-ripple-init>Enroll Now</a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-6">
+                      <div class="card shadow-lg border-light rounded">
+                        <div class="card-body">
+                          <h5 class="card-title text-center text-primary">.Net Core Full Stack Internship</h5>
+                          <p class="card-text text-muted text-center">4 months course + 3 months on the Job Training</p>
+                          <hr>
+                          <div class="d-flex justify-content-between align-items-center">
+                            <p class="text-success font-weight-bold">Fees: 35,000/-</p>
+                            <a href="{% url 'borders' %}" class="btn btn-primary" data-mdb-ripple-init>Enroll Now</a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                
+                  <div class="row mt-4">
+                    <div class="col-sm-6">
+                      <div class="card shadow-lg border-light rounded">
+                        <div class="card-body">
+                          <h5 class="card-title text-center text-primary">MERN Full Stack Internship</h5>
+                          <p class="card-text text-muted text-center">4 months course + 3 months on the Job Training</p>
+                          <hr>
+                          <div class="d-flex justify-content-between align-items-center">
+                            <p class="text-success font-weight-bold">Fees: 40,000/-</p>
+                            <a href="{% url 'borders' %}" class="btn btn-primary" data-mdb-ripple-init>Enroll Now</a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-6">
+                      <div class="card shadow-lg border-light rounded">
+                        <div class="card-body">
+                          <h5 class="card-title text-center text-primary">Flutter - Android - iOS Mobile App Internship</h5>
+                          <p class="card-text text-muted text-center">4 months course + 3 months on the Job Training</p>
+                          <hr>
+                          <div class="d-flex justify-content-between align-items-center">
+                            <p class="text-success font-weight-bold">Fees: 30,000/-</p>
+                            <a href="{% url 'borders' %}" class="btn btn-primary" data-mdb-ripple-init>Enroll Now</a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                
+                  <div class="row mt-4">
+                    <div class="col-sm-6">
+                      <div class="card shadow-lg border-light rounded">
+                        <div class="card-body">
+                          <h5 class="card-title text-center text-primary">UI/UX Designing Training</h5>
+                          <p class="card-text text-muted text-center">4 months course + 3 months on the Job Training</p>
+                          <hr>
+                          <div class="d-flex justify-content-between align-items-center">
+                            <p class="text-success font-weight-bold">Fees: 20,000/-</p>
+                            <a href="{% url 'borders' %}" class="btn btn-primary" data-mdb-ripple-init>Enroll Now</a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-6">
+                      <div class="card shadow-lg border-light rounded">
+                        <div class="card-body">
+                          <h5 class="card-title text-center text-primary">MEAN Full Stack Internship</h5>
+                          <p class="card-text text-muted text-center">4 months course + 3 months on the Job Training</p>
+                          <hr>
+                          <div class="d-flex justify-content-between align-items-center">
+                            <p class="text-success font-weight-bold">Fees: 40,000/-</p>
+                            <a href="{% url 'borders' %}" class="btn btn-primary" data-mdb-ripple-init>Enroll Now</a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                
+                  <div class="row mt-4">
+                    <div class="col-sm-6">
+                      <div class="card shadow-lg border-light rounded">
+                        <div class="card-body">
+                          <h5 class="card-title text-center text-primary">Software Testing Advanced Internship</h5>
+                          <p class="card-text text-muted text-center">4 months course + 3 months on the Job Training</p>
+                          <hr>
+                          <div class="d-flex justify-content-between align-items-center">
+                            <p class="text-success font-weight-bold">Fees: 25,000/-</p>
+                            <a href="{% url 'borders' %}" class="btn btn-primary" data-mdb-ripple-init>Enroll Now</a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-6">
+                      <div class="card shadow-lg border-light rounded">
+                        <div class="card-body">
+                          <h5 class="card-title text-center text-primary">Data Science & AI</h5>
+                          <p class="card-text text-muted text-center">4 months course + 3 months on the Job Training</p>
+                          <hr>
+                          <div class="d-flex justify-content-between align-items-center">
+                            <p class="text-success font-weight-bold">Fees: 50,000/-</p>
+                            <a href="{% url 'borders' %}" class="btn btn-primary" data-mdb-ripple-init>Enroll Now</a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+            </div>
+
+        </div> 
+
+    </div>
+
+   
+
+    
+
+    <script src="{% static 'Dashboard_CSS/vendor/jquery/jquery.min.js' %}"></script>
+    <script src="{% static 'Dashboard_CSS/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+
+    <script src="{% static 'Dashboard_CSS/vendor/jquery-easing/jquery.easing.min.js' %}"></script>
+
+    <script src="{% static 'Dashboard_CSS/js/sb-admin-2.min.js' %}"></script>
+
+    <script>
+        import { Ripple, initMDB } from "mdb-ui-kit";
+        
+        initMDB({ Ripple });</script>
+
+</body>
+
+</html>
+
+{% load static %}

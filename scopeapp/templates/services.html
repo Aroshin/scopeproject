@@ -1,0 +1,424 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Scope India</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+  <link href='https://scopeindia.org/images/favicon.ico' rel="icon">
+
+  <link href='https://scopeindia.org/images/favicon.ico' rel="icon">
+  <link href="{% static 'img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <link href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/aos/aos.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+
+  <link href="{% static 'css/main.css' %}" rel="stylesheet">
+
+  <script>
+    async function loadCountries() {
+        const countrySelect = document.getElementById("country");
+        try {
+            const response = await fetch("https://countriesnow.space/api/v0.1/countries/positions");
+            const data = await response.json();
+  
+            countrySelect.innerHTML = "<option value=''>Select a country</option>";
+            data.data.forEach(country => {
+                const option = document.createElement("option");
+                option.value = country.name;
+                option.textContent = country.name;
+                countrySelect.appendChild(option);
+            });
+        } catch (error) {
+            console.error("Error fetching countries:", error);
+        }
+    }
+  
+    async function loadStates() {
+        const countrySelect = document.getElementById("country");
+        const stateSelect = document.getElementById("state");
+        const citySelect = document.getElementById("city");
+        const selectedCountry = countrySelect.value;
+  
+        if (!selectedCountry) return;
+  
+        try {
+            const response = await fetch("https://countriesnow.space/api/v0.1/countries/states", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ country: selectedCountry })
+            });
+            const data = await response.json();
+  
+            stateSelect.innerHTML = "<option value=''>Select a state</option>";
+            citySelect.innerHTML = "<option value=''>Select a city</option>";
+            if (data.data.states.length > 0) {
+                data.data.states.forEach(state => {
+                    const option = document.createElement("option");
+                    option.value = state.name;
+                    option.textContent = state.name;
+                    stateSelect.appendChild(option);
+                });
+            }
+        } catch (error) {
+            console.error("Error fetching states:", error);
+        }
+    }
+  
+    async function loadCities() {
+        const countrySelect = document.getElementById("country");
+        const stateSelect = document.getElementById("state");
+        const citySelect = document.getElementById("city");
+        const selectedCountry = countrySelect.value;
+        const selectedState = stateSelect.value;
+  
+        if (!selectedCountry || !selectedState) return;
+  
+        try {
+            const response = await fetch("https://countriesnow.space/api/v0.1/countries/state/cities", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    country: selectedCountry,
+                    state: selectedState
+                })
+            });
+            const data = await response.json();
+  
+            citySelect.innerHTML = "<option value=''>Select a city</option>";
+            data.data.forEach(city => {
+                const option = document.createElement("option");
+                option.value = city;
+                option.textContent = city;
+                citySelect.appendChild(option);
+            });
+        } catch (error) {
+            console.error("Error fetching cities:", error);
+        }
+    }
+  
+    window.onload = loadCountries;
+  </script>
+
+</head>
+
+<body class="services-page">
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+      <a href="{% url 'index' %}" class="logo d-flex align-items-center">    
+        <h1 class="sitename">Scope India</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="{% url 'index' %}" class="active">Home<br></a></li>
+          <li><a href="{% url 'about' %}">About us</a></li>
+          <li><a href="{% url 'contact' %}">Contact</a></li>
+          <li><a href="{% url 'services' %}">Registration</a></li>
+          <li><a href="{% url 'team' %}">Login</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <div class="page-title dark-background" data-aos="fade" style="background-image: url(assets/img/services-page-title-bg.jpg);">
+      <div class="container">
+        <h1>Registration</h1>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="{% url 'index' %}">Home</a></li>
+            <li class="current">Registration</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+      
+ <form id="registrationForm" action="#" method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+  <section class="h-100 bg-dark">
+  <div class="container py-5 h-100">
+    <div class="row d-flex justify-content-center align-items-center h-100">
+      <div class="col">
+        <div class="card card-registration my-4">
+          <div class="row g-0">
+            <div class="col-xl-6 d-none d-xl-block">
+              <img src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-registration/img4.webp"
+                alt="Sample photo" class="img-fluid"
+                style="border-top-left-radius: .25rem; border-bottom-left-radius: .25rem;" />
+            </div>
+            <div class="col-xl-6">
+              <div class="card-body p-md-5 text-black">
+                <h3 class="mb-5 text-uppercase">Student registration form</h3>
+
+                <div class="row">
+                  <div class="col-md-6 mb-4">
+                      <div class="form-outline">
+                          <input type="text" id="firstName" class="form-control form-control-lg" name="FIRSTNAME" />
+                          <label class="form-label" for="firstName">First name</label>
+                          <span class="error" id="firstNameError"></span>
+                      </div>
+                  </div>
+                  <div class="col-md-6 mb-4">
+                    <div class="form-outline">
+                        <input type="text" id="lastName" class="form-control form-control-lg" name="LASTNAME" />
+                        <label class="form-label" for="lastName">Last name</label>
+                        <span class="error" id="lastNameError"></span>
+                    </div>
+                </div>
+            </div>
+
+                <div class="d-md-flex justify-content-start align-items-center mb-4 py-2">
+
+                  <h6 class="mb-0 me-4" name='gender'>Gender: </h6>
+          
+                            <div class="form-check form-check-inline mb-0 me-4">                              
+                              <label class="form-check-label" for="maleGender">Male<input class="form-check-input" type="radio" id="maleGender" name="gender" value="M"/></label>
+                            </div>
+
+                            <div class="form-check form-check-inline mb-0 me-4">
+                              <label class="form-check-label" for="femaleGender">Female <input class="form-check-input" type="radio" id="femaleGender"  name="gender" value="F"/></label>
+                            </div>  
+                    
+                            <div class="form-check form-check-inline mb-0">
+                              <label class="form-check-label" for="otherGender">Other<input class="form-check-input" type="radio" id="otherGender"  name="gender" value="O"/></label>
+                            </div>
+
+                </div>
+
+                <div class="form-outline mb-4">
+                  <input type="text" id="dob" class="form-control form-control-lg" name="DOB"/>
+                  <label class="form-label" for="dob">DOB</label>
+                  <span class="error" id="dobError"></span>
+              </div>
+
+                <div class="form-outline mb-4">
+                  <input type="text" id="email" class="form-control form-control-lg" name="EmailID"/>
+                  <label class="form-label" for="email">Email ID</label>
+                  <span class="error" id="emailError"></span>
+              </div>
+
+              <div class="row">
+                <div class="col-md-12 mb-4">
+                    <div class="form-outline">
+                        <input type="text" id="phoneNumber" class="form-control form-control-lg" name="PhoneNumber"/>
+                        <label class="form-label" for="phoneNumber">Phone Number</label>
+                        <span class="error" id="phoneError"></span>
+                    </div>
+                </div>
+            </div>
+
+                <div class="row">
+                  <div class="col-md-12 mb-4">
+                    <div data-mdb-input-init class="form-outline">
+                      <input type="file" id="form3Example1m1" class="form-control form-control-lg" name="image"/>
+                      <label class="form-label" for="form3Example1m1">Image</label>
+                    </div>
+                  </div>
+                </div>
+                 
+
+      
+                  <div class="row">
+                    <div class="col-md-12 mb-4">
+                      <label for="country">Country :</label>
+                      <select id="country" name="country" onchange="loadStates()" style="margin-top: 20px;" class="form-control form-control-lg" >
+                        <option value="">Select a country</option>
+                        <option value="India">India</option>
+                        <option value="USA">USA</option>
+                        <option value="Australia">Australia</option>
+                        <option value="Canada">Canada</option>
+                      </select>
+  
+                    </div>
+                    <div class="mt-5">
+                      <label for="state">State :</label>
+                      <select name="state" id="state" onchange="loadCities()" class="form-control form-control-lg">
+                        <option value="">Select a state</option>
+                      </select>
+  
+                    </div>
+                    <div class="mt-5">
+  
+                      <label for="city">City :</label>
+                      <select name="city" id="city" class="form-control form-control-lg">
+                        <option value="">Select a city</option>
+                      </select>
+  
+  
+                    </div>
+                  </div>
+
+                  <div data-mdb-input-init class="form-outline mb-4" style="margin-top: 20px;">
+                    <label class="form-label">Hobbies</label>
+                    <div>
+                      <input type="checkbox" id="hobby1" name="Hobby" value="Reading">
+                      <label for="hobby1">Reading</label>
+                   
+                      <input type="checkbox" id="hobby2" name="Hobby" value="Traveling">
+                      <label for="hobby2">Traveling</label>
+                    
+                      <input type="checkbox" id="hobby3" name="Hobby" value="Gaming">
+                      <label for="hobby3">Gaming</label>
+                   
+                      <input type="checkbox" id="hobby4" name="Hobby" value="Music">
+                      <label for="hobby4">Music</label>
+                    </div>
+                  </div>
+
+             
+                  <div class="d-flex justify-content-end pt-3">
+                    <button type="button" class="btn btn-light btn-lg">Reset all</button>
+                    <button type="submit" class="btn btn-warning btn-lg ms-2" onclick="validateForm(event)">Submit form</button>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</form>
+
+  </main>
+
+  <footer id="footer" class="footer light-background">
+
+    <div class="footer-top">
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-5 col-md-12 footer-about">
+            <a href="index.html" class="logo d-flex align-items-center">
+              <span class="sitename">Scope India</span>
+            </a>
+            <p>Technopark TVM | Thampanoor TVM | Kochi, Kerala | Nagercoil, Tamil Nadu</p>
+            <div class="social-links d-flex mt-4">
+              <a href=""><i class="bi bi-twitter-x"></i></a>
+              <a href=""><i class="bi bi-facebook"></i></a>
+              <a href=""><i class="bi bi-instagram"></i></a>
+              <a href=""><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+
+          <div class="col-lg-2 col-6 footer-links">
+            <h4>Useful Links</h4>
+            <ul>
+              <li><a href="{% url 'index' %}">Home</a></li>
+              <li><a href="{% url 'about' %}">About us</a></li>
+              <li><a href="{% url 'contact' %}">Contact</a></li>
+              <li><a href="{% url 'services' %}">Registration</a></li>
+              <li><a href="{% url 'team' %}">Login</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-2 col-6 footer-links">
+            <h4>Our Services</h4>
+            <ul>
+              <li><a href="#">Web Designing</a></li>
+              <li><a href="#">Digital Marketing</a></li>
+              <li><a href="#">Networking</a></li>
+              <li><a href="#">Software Testing</a></li>
+              <li><a href="#">Software Programming</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-12 footer-contact text-center text-md-start">
+            <h4>Contact Us</h4>
+            <p>Technopark TVM, Kerala</p>
+            <p> Phase 1, Main Gate, Diamond Arcade, Near Technopark, Trivandrum</p>
+            <p> www.scopeindia.org</p>
+            <p class="mt-4"><strong>Phone:</strong> <span> 9745936073</span></p>
+            <p><strong>Email:</strong> <span> technopark@scopeindia.org</span></p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="container copyright text-center">
+      <p>© <span>Copyright</span> <strong class="px-1 sitename">Scope India</strong> <span>All Rights Reserved</span></p>
+      <div class="credits">
+        
+      </div>
+    </div>
+
+  </footer>
+
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <div id="preloader"></div>
+
+  <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'vendor/php-email-form/validate.js' %}"></script>
+  <script src="{% static 'vendor/aos/aos.js' %}"></script>
+  <script src="{% static 'vendor/glightbox/js/glightbox.min.js' %}"></script>
+  <script src="{% static 'vendor/swiper/swiper-bundle.min.js' %}"></script>
+  <script src="{% static 'vendor/imagesloaded/imagesloaded.pkgd.min.js' %}"></script>
+  <script src="{% static 'vendor/isotope-layout/isotope.pkgd.min.js' %}"></script>
+
+  <script src="{% static 'js/main.js' %}"></script>
+  <script>
+    function validateForm(event) {
+        event.preventDefault(); // Prevent form submission
+
+        let valid = true;
+        
+        let firstName = document.getElementById("firstName").value.trim();
+        let lastName = document.getElementById("lastName").value.trim();
+        let dob = document.getElementById("dob").value.trim();
+        let email = document.getElementById("email").value.trim();
+        let phoneNumber = document.getElementById("phoneNumber").value.trim();
+
+        document.getElementById("firstNameError").innerText = firstName ? "" : "First name is required.";
+        document.getElementById("lastNameError").innerText = lastName ? "" : "Last name is required.";
+        document.getElementById("dobError").innerText = dob ? "" : "Date of Birth is required.";
+        document.getElementById("emailError").innerText = email ? "" : "Email ID is required.";
+        document.getElementById("phoneError").innerText = phoneNumber ? "" : "Phone Number is required.";
+
+        if (!firstName || !lastName || !dob || !email || !phoneNumber) {
+            valid = false;
+        }
+
+        if (valid) {
+            document.getElementById("registrationForm").submit(); // Submit the form if all fields are valid
+        }
+    }
+</script>
+
+<style>
+    .error {
+        color: red;
+        font-size: 14px;
+        display: block;
+    }
+</style>
+
+</body>
+
+</html>
+
+{% load static %}
